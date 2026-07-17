@@ -1,0 +1,323 @@
+{
+  "format": "symmetric_int8_per_output_channel",
+  "weight_bits": 8,
+  "activation_bits": 8,
+  "layers": [
+    {
+      "name": "stem_conv",
+      "type": "QATConv1d",
+      "weight_shape": [
+        12,
+        40,
+        5
+      ],
+      "scale_shape": [
+        12
+      ],
+      "groups": 1,
+      "stride": [
+        2
+      ],
+      "padding": [
+        2
+      ],
+      "dilation": [
+        1
+      ]
+    },
+    {
+      "name": "temporal_blocks.0.dw",
+      "type": "QATConv1d",
+      "weight_shape": [
+        12,
+        1,
+        5
+      ],
+      "scale_shape": [
+        12
+      ],
+      "groups": 12,
+      "stride": [
+        1
+      ],
+      "padding": [
+        2
+      ],
+      "dilation": [
+        1
+      ]
+    },
+    {
+      "name": "temporal_blocks.0.pw1",
+      "type": "QATConv1d",
+      "weight_shape": [
+        24,
+        12,
+        1
+      ],
+      "scale_shape": [
+        24
+      ],
+      "groups": 1,
+      "stride": [
+        1
+      ],
+      "padding": [
+        0
+      ],
+      "dilation": [
+        1
+      ]
+    },
+    {
+      "name": "temporal_blocks.0.pw2",
+      "type": "QATConv1d",
+      "weight_shape": [
+        12,
+        24,
+        1
+      ],
+      "scale_shape": [
+        12
+      ],
+      "groups": 1,
+      "stride": [
+        1
+      ],
+      "padding": [
+        0
+      ],
+      "dilation": [
+        1
+      ]
+    },
+    {
+      "name": "temporal_blocks.1.dw",
+      "type": "QATConv1d",
+      "weight_shape": [
+        12,
+        1,
+        5
+      ],
+      "scale_shape": [
+        12
+      ],
+      "groups": 12,
+      "stride": [
+        1
+      ],
+      "padding": [
+        4
+      ],
+      "dilation": [
+        2
+      ]
+    },
+    {
+      "name": "temporal_blocks.1.pw1",
+      "type": "QATConv1d",
+      "weight_shape": [
+        24,
+        12,
+        1
+      ],
+      "scale_shape": [
+        24
+      ],
+      "groups": 1,
+      "stride": [
+        1
+      ],
+      "padding": [
+        0
+      ],
+      "dilation": [
+        1
+      ]
+    },
+    {
+      "name": "temporal_blocks.1.pw2",
+      "type": "QATConv1d",
+      "weight_shape": [
+        12,
+        24,
+        1
+      ],
+      "scale_shape": [
+        12
+      ],
+      "groups": 1,
+      "stride": [
+        1
+      ],
+      "padding": [
+        0
+      ],
+      "dilation": [
+        1
+      ]
+    },
+    {
+      "name": "temporal_blocks.2.dw",
+      "type": "QATConv1d",
+      "weight_shape": [
+        12,
+        1,
+        5
+      ],
+      "scale_shape": [
+        12
+      ],
+      "groups": 12,
+      "stride": [
+        1
+      ],
+      "padding": [
+        8
+      ],
+      "dilation": [
+        4
+      ]
+    },
+    {
+      "name": "temporal_blocks.2.pw1",
+      "type": "QATConv1d",
+      "weight_shape": [
+        24,
+        12,
+        1
+      ],
+      "scale_shape": [
+        24
+      ],
+      "groups": 1,
+      "stride": [
+        1
+      ],
+      "padding": [
+        0
+      ],
+      "dilation": [
+        1
+      ]
+    },
+    {
+      "name": "temporal_blocks.2.pw2",
+      "type": "QATConv1d",
+      "weight_shape": [
+        12,
+        24,
+        1
+      ],
+      "scale_shape": [
+        12
+      ],
+      "groups": 1,
+      "stride": [
+        1
+      ],
+      "padding": [
+        0
+      ],
+      "dilation": [
+        1
+      ]
+    },
+    {
+      "name": "temporal_blocks.3.dw",
+      "type": "QATConv1d",
+      "weight_shape": [
+        12,
+        1,
+        5
+      ],
+      "scale_shape": [
+        12
+      ],
+      "groups": 12,
+      "stride": [
+        1
+      ],
+      "padding": [
+        16
+      ],
+      "dilation": [
+        8
+      ]
+    },
+    {
+      "name": "temporal_blocks.3.pw1",
+      "type": "QATConv1d",
+      "weight_shape": [
+        24,
+        12,
+        1
+      ],
+      "scale_shape": [
+        24
+      ],
+      "groups": 1,
+      "stride": [
+        1
+      ],
+      "padding": [
+        0
+      ],
+      "dilation": [
+        1
+      ]
+    },
+    {
+      "name": "temporal_blocks.3.pw2",
+      "type": "QATConv1d",
+      "weight_shape": [
+        12,
+        24,
+        1
+      ],
+      "scale_shape": [
+        12
+      ],
+      "groups": 1,
+      "stride": [
+        1
+      ],
+      "padding": [
+        0
+      ],
+      "dilation": [
+        1
+      ]
+    },
+    {
+      "name": "fc",
+      "type": "QATLinear",
+      "weight_shape": [
+        10,
+        24
+      ],
+      "scale_shape": [
+        10
+      ],
+      "groups": 1,
+      "stride": null,
+      "padding": null,
+      "dilation": null
+    }
+  ],
+  "class_names": [
+    "left",
+    "right",
+    "up",
+    "down",
+    "yes",
+    "no",
+    "stop",
+    "go",
+    "on",
+    "off"
+  ],
+  "n_mels": 40,
+  "int8_weight_bytes": 5184,
+  "int8_weight_kib": 5.0625
+}

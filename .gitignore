@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+.tox/
+venv/
+.venv/
+env/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Training checkpoints / heavy artifacts (keep only essential ones)
+*.pt
+*.pth
+*.pkl
+*.npz
+
+# Logs / histories (keep text reports, discard raw history)
+**/history.json
+
+# FPGA / HLS build artifacts
+**/hls/*.log
+**/hls/*.jou
+**/hls/*.zip
+**/hls/solution*/
+**/hls/.Xil/
+
+# Temporaries
+*.tmp
+*.bak
+!**/test_report.txt
+!**/qat_test_report.txt
+!**/labels.json
